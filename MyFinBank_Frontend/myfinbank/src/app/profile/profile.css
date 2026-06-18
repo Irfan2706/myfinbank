@@ -1,0 +1,200 @@
+/* ===== BACKGROUND ===== */
+.profile-container {
+  padding: 20px;
+  min-height: 100vh;
+
+  background: linear-gradient(135deg, #eaf2ff, #f8fbff);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== HEADER ===== */
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.header h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.header p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* ===== PROFILE CARD ===== */
+.profile-card {
+  width: 100%;
+  max-width: 450px;   /* ✅ reduced width */
+
+  padding: 22px;      /* ✅ compact */
+
+  border-radius: 20px;
+
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(16px);
+
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+
+  text-align: center;
+  position: relative;
+}
+
+/* GLOW EFFECT */
+.profile-card::before {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 200px;
+
+  background: rgba(59,130,246,0.15);
+  border-radius: 50%;
+
+  top: -60px;
+  right: -60px;
+}
+
+/* ===== AVATAR ===== */
+.avatar span {
+  font-size: 60px;
+  color: #2563eb;
+}
+
+/* USER TITLE */
+.profile-card h3 {
+  margin-top: 5px;
+  font-size: 18px;
+}
+
+/* VERIFIED BADGE */
+.verified {
+  display: inline-block;
+  margin-top: 6px;
+
+  background: linear-gradient(135deg, #bbf7d0, #86efac);
+  color: #166534;
+
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+/* ===== DETAILS ===== */
+.profile-details {
+  margin-top: 18px;
+}
+
+/* ROWS */
+.row {
+  display: flex;
+  justify-content: space-between;
+
+  padding: 10px 0;   /* ✅ smaller spacing */
+
+  border-bottom: 1px solid #eef2f7;
+}
+
+/* LEFT LABEL */
+.row span {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+/* RIGHT VALUE */
+.row strong {
+  font-size: 13px;
+}
+
+/* CREDIT SCORE */
+.good {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+/* ===== BUTTONS ===== */
+.btn-group {
+  margin-top: 18px;
+}
+
+/* PRIMARY */
+.primary-btn {
+  width: 100%;
+  padding: 10px;
+
+  border-radius: 10px;
+
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: white;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  border: none;
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(37,99,235,0.3);
+}
+
+/* SECONDARY */
+.secondary-btn {
+  width: 100%;
+  padding: 9px;
+
+  margin-top: 8px;
+
+  border-radius: 10px;
+  border: 1px solid #2563eb;
+
+  background: white;
+  color: #2563eb;
+
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* ===== MODAL ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0,0,0,0.6);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* MODAL BOX */
+.modal-box {
+  width: 300px;
+  padding: 20px;
+
+  background: white;
+  border-radius: 15px;
+}
+
+/* INPUT */
+.modal-box input {
+  width: 100%;
+  padding: 8px;
+  margin: 8px 0;
+
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+/* ACTION BUTTONS */
+.modal-actions {
+  display: flex;
+  gap: 8px;
+}

@@ -1,0 +1,95 @@
+<div class="right-panel">
+
+  <div class="form-card">
+
+    <!-- TOP ICON -->
+    <div class="top-icon">
+      <span class="material-symbols-outlined">description</span>
+    </div>
+
+    <h2>Apply Loan</h2>
+    <p class="subtitle">Fill in the details below to get started</p>
+
+    <form (ngSubmit)="applyLoan()">
+
+      <!-- LOAN AMOUNT -->
+      <div class="form-group">
+        <label>Loan Amount</label>
+
+        <div class="input-box">
+          <span class="material-symbols-outlined">currency_rupee</span>
+
+          <input
+            type="number"
+            [(ngModel)]="amount"
+            name="amount"
+            required
+            placeholder="Enter Loan Amount"
+          />
+
+          <small>Min ₹5,000</small>
+        </div>
+      </div>
+
+      <!-- LOAN TYPE -->
+      <div class="form-group">
+        <label>Select Loan Type</label>
+
+        <div class="input-box">
+          <span class="material-symbols-outlined">category</span>
+
+          <select
+            [(ngModel)]="loanType"
+            name="loanType"
+            (change)="onLoanTypeChange()"
+          >
+            <option value="">Select Loan</option>
+            <option>CAR</option>
+            <option>HOME</option>
+            <option>PERSONAL</option>
+            <option>EDUCATION</option>
+            <option>BUSINESS</option>
+            <option>GOLD</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- DOCUMENT -->
+      <div class="form-group">
+        <label>Documents</label>
+
+        <div class="input-box">
+          <span class="material-symbols-outlined">description</span>
+
+          <input
+            [(ngModel)]="documents"
+            name="documents"
+            placeholder="Docs"
+          />
+        </div>
+      </div>
+
+      <!-- REQUIRED -->
+      <p class="required" *ngIf="requiredDocs">
+        📄 {{ requiredDocs }}
+      </p>
+
+      <!-- TRUST -->
+      <div class="trust">
+        <span>✔ No Hidden Charges</span>
+        <span>⚡ Fast Disbursal</span>
+        <span>🔒 100% Safe</span>
+      </div>
+
+      <!-- BUTTON -->
+      <button type="submit" class="btn">
+        Apply Loan →
+      </button>
+
+    </form>
+
+  </div>
+
+  <p class="footer">Your information is safe with us</p>
+
+</div>

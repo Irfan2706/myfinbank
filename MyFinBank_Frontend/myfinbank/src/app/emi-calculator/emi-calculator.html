@@ -1,0 +1,107 @@
+<div class="emi-container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h2>Vehicle Loan Calculator</h2>
+    <p>Calculate your EMI and plan your vehicle loan better.</p>
+  </div>
+
+  <div class="content">
+
+    <!-- LEFT SIDE -->
+    <div class="left-card">
+
+      <!-- AMOUNT -->
+      <div class="slider-box">
+        <div class="slider-top">
+          <label>Loan Amount</label>
+          <span>₹ {{ amount }}</span>
+        </div>
+
+        <input type="range" min="5000" max="100000"
+               [(ngModel)]="amount" />
+      </div>
+
+      <!-- INTEREST -->
+      <div class="slider-box">
+        <div class="slider-top">
+          <label>Interest Rate</label>
+          <span>{{ interest }}%</span>
+        </div>
+
+        <input type="range" min="1" max="20"
+               [(ngModel)]="interest" />
+      </div>
+
+      <!-- TENURE -->
+      <div class="slider-box">
+        <div class="slider-top">
+          <label>Loan Tenure</label>
+          <span>{{ tenure }} Months</span>
+        </div>
+
+        <input type="range" min="6" max="60"
+               [(ngModel)]="tenure" />
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE SUMMARY -->
+    <div class="right-card">
+
+      <h3>Loan Summary</h3>
+
+      <div class="summary-item">
+        <p>Loan Amount</p>
+        <strong>₹ {{ amount }}</strong>
+      </div>
+
+      <div class="summary-item">
+        <p>Interest Rate</p>
+        <strong>{{ interest }}%</strong>
+      </div>
+
+      <div class="summary-item">
+        <p>Loan Tenure</p>
+        <strong>{{ tenure }} Months</strong>
+      </div>
+
+      <div class="summary-item">
+        <p>Total Interest</p>
+        <strong>₹ {{ totalInterest }}</strong>
+      </div>
+
+      <div class="summary-item total">
+        <p>Total Payment</p>
+        <strong>₹ {{ totalPayment }}</strong>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- EMI CARD -->
+  <div class="emi-card">
+
+    <p>Estimated EMI</p>
+    <h1>₹ {{ emi }}</h1>
+
+    <div class="emi-details">
+
+      <div>
+        <p>Total Interest</p>
+        <strong>₹ {{ totalInterest }}</strong>
+      </div>
+
+      <div>
+        <p>Total Payment</p>
+        <strong>₹ {{ totalPayment }}</strong>
+      </div>
+
+    </div>
+
+    <button (click)="goApplyLoan()">Apply Now →</button>
+
+  </div>
+
+</div>

@@ -1,0 +1,85 @@
+<div class="login-wrapper">
+
+  <!-- LEFT SIDE -->
+  <div class="left-panel">
+    <div class="overlay">
+
+      <div class="brand">
+        <h1>MyFinBank</h1>
+        <p>Banking for a better tomorrow</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="right-panel">
+
+    <div class="login-card">
+
+      <h2>Welcome back</h2>
+      <p class="subtitle">Sign in to access your account</p>
+
+      <!-- ✅ KEEP FORM SAFE -->
+      <form (ngSubmit)="login()">
+
+        <!-- EMAIL -->
+        <div class="input-group">
+          <label>Email</label>
+          <input
+            [(ngModel)]="email"
+            name="email"
+            type="email"
+            required
+            placeholder="Enter your email"
+          />
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="input-group password-box">
+          <label>Password</label>
+
+          <input
+            [(ngModel)]="password"
+            name="password"
+            required
+            [type]="showPassword ? 'text' : 'password'"
+            placeholder="Enter your password"
+          />
+
+          <span class="eye" (click)="togglePassword()">
+            {{ showPassword ? '🙈' : '👁️' }}
+          </span>
+        </div>
+
+        <!-- OPTIONS -->
+        <div class="options">
+          <label>
+            <input type="checkbox" />
+            Remember me
+          </label>
+
+          <span class="forgot">Forgot password?</span>
+        </div>
+
+        <!-- LOGIN -->
+        <button type="submit" class="login-btn">
+          Sign In
+        </button>
+
+      </form>
+
+      <!-- REGISTER -->
+      <p class="register">
+        Don’t have an account?
+        <span (click)="goRegister()">Register</span>
+      </p>
+
+      <!-- ERROR -->
+      <p class="error">{{ error }}</p>
+
+    </div>
+
+  </div>
+
+</div>

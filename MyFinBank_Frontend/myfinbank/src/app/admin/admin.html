@@ -1,0 +1,143 @@
+<div class="flex h-screen bg-gray-100">
+
+  <!-- ✅ SIDEBAR -->
+  <aside class="w-64 sidebar flex flex-col p-4 text-white">
+
+    <div class="flex items-center gap-3 mb-6">
+      <div class="logo-box">M</div>
+      <div>
+        <h2 class="font-bold">MyFinBank</h2>
+        <p class="text-xs opacity-70">Manager Portal</p>
+      </div>
+    </div>
+
+    <button class="new-btn">+ New Transaction</button>
+
+    <div class="menu active">Dashboard</div>
+    <div class="menu">Transactions</div>
+    <div class="menu">Accounts</div>
+    <div class="menu">Risk Analysis</div>
+    <div class="menu">Reports</div>
+
+    <button class="logout-btn" (click)="logout()">Logout</button>
+
+  </aside>
+
+  <!-- ✅ MAIN -->
+  <div class="flex-1 p-6">
+
+    <!-- ✅ HEADER -->
+    <div class="header">
+      <div>
+        <h1 class="main-title">MYFIN BANK</h1>
+        <p class="sub-title">Manager Profile</p> <!-- ✅ ADDED -->
+      </div>
+
+      <input placeholder="Search..." class="search"/>
+    </div>
+
+    <!-- ✅ STATUS CARDS (KEEP THESE) -->
+    <div class="grid grid-cols-3 gap-4 mb-5">
+
+      <div class="status-card approve">
+        <h3>Approve</h3>
+        <h2>{{ loans.filter(l => l.status === 'APPROVED').length }}</h2>
+      </div>
+
+      <div class="status-card rejected">
+        <h3>Rejected</h3>
+        <h2>{{ loans.filter(l => l.status === 'REJECTED').length }}</h2>
+      </div>
+
+      <div class="status-card hold">
+        <h3>Hold</h3>
+        <h2>{{ loans.filter(l => l.status === 'ON_HOLD').length }}</h2>
+      </div>
+
+    </div>
+
+    <!-- ✅ DAILY WORKLIST -->
+    <div class="table-box">
+
+      <h2 class="mb-3 font-semibold">Daily Worklist</h2>
+
+      <table class="w-full">
+
+        <thead>
+          <tr>
+            <th>Applicant</th>
+            <th>Loan Type</th>
+            <th>Amount</th>
+            <th>EMI</th>
+            <th>Verification</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let loan of loans">
+
+            <td>{{loan.userEmail}}</td>
+            <td>{{loan.loanType}}</td>
+            <td>₹{{loan.amount}}</td>
+            <td>{{loan.emi}}</td>
+
+            <!-- ✅ VERIFICATION -->
+            <td>
+              <span *ngIf="loan.verificationStatus === 'VERIFIED'" class="badge verified">
+                ✔ VERIFIED
+              </span>
+            </td>
+
+            <!-- ✅ STATUS -->
+            <td>
+              <span *ngIf="loan.status === 'APPROVED'" class="badge approved">APPROVED</span>
+              <span *ngIf="loan.status === 'PENDING'" class="badge pending">PENDING</span>
+              <span *ngIf="loan.status === 'ON_HOLD'" class="badge holdb">HOLD</span>
+              <span *ngIf="loan.status === 'REJECTED'" class="badge rejected">REJECTED</span>
+            </td>
+
+            <!-- ✅ ACTIONS -->
+            <td class="flex gap-2">
+
+              <button (click)="approve(loan.id)"
+                      class="btn approve"
+                      [disabled]="loadingId === loan.id">
+
+                <span *ngIf="loadingId !== loan.id">Approve</span>
+                <span *ngIf="loadingId === loan.id" class="loader"></span>
+
+              </button>
+
+              <button (click)="hold(loan.id)"
+                      class="btn hold"
+                      [disabled]="loadingId === loan.id">
+
+                <span *ngIf="loadingId !== loan.id">Hold</span>
+                <span *ngIf="loadingId === loan.id" class="loader"></span>
+
+              </button>
+
+              <button (click)="reject(loan.id)"
+                      class="btn reject"
+                      [disabled]="loadingId === loan.id">
+
+                <span *ngIf="loadingId !== loan.id">Reject</span>
+                <span *ngIf="loadingId === loan.id" class="loader"></span>
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+</div>

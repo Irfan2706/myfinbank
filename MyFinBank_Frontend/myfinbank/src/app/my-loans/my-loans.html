@@ -1,0 +1,116 @@
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h2>My Loans</h2>
+    <p>Track, manage and stay on top of all your loans in one place.</p>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div *ngIf="loans.length === 0" class="empty-card">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/3209/3209265.png" />
+
+    <h3>You don’t have any loans yet</h3>
+
+    <p>
+      Looks like you haven’t taken any loan with us.<br>
+      Explore our loan options and fulfill your needs.
+    </p>
+
+    <a href="/apply-loan" class="apply-btn">
+      Apply for a Loan →
+    </a>
+
+  </div>
+
+  <!-- TABLE -->
+  <div *ngIf="loans.length > 0" class="table-card">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Amount</th>
+          <th>Type</th>
+          <th>EMI</th>
+          <th>Status</th>
+          <th>Verification</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let loan of loans">
+
+          <td>₹ {{ loan.amount }}</td>
+
+          <td>
+            <span class="badge blue">{{ loan.loanType }}</span>
+          </td>
+
+          <td class="emi">₹ {{ loan.emi }}</td>
+
+          <td>
+            <span class="badge"
+              [ngClass]="{
+                'green': loan.status === 'APPROVED',
+                'orange': loan.status === 'PENDING',
+                'red': loan.status === 'REJECTED'
+              }">
+              {{ loan.status }}
+            </span>
+          </td>
+
+          <td>
+            <span class="badge"
+              [ngClass]="{
+                'green': loan.verificationStatus === 'VERIFIED',
+                'orange': loan.verificationStatus === 'PENDING'
+              }">
+              {{ loan.verificationStatus }}
+            </span>
+          </td>
+
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features">
+
+    <h4>Why choose MyFinBank?</h4>
+
+    <div class="feature-row">
+
+      <div class="feature-box">
+        ⚡
+        <h5>Quick Approval</h5>
+        <p>Get approved in minutes</p>
+      </div>
+
+      <div class="feature-box">
+        📉
+        <h5>Low Interest Rates</h5>
+        <p>Competitive rates just for you</p>
+      </div>
+
+      <div class="feature-box">
+        🔒
+        <h5>Secure & Safe</h5>
+        <p>Your data is protected</p>
+      </div>
+
+      <div class="feature-box">
+        📄
+        <h5>Flexible Tenure</h5>
+        <p>Choose duration that suits you</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,176 @@
+<div class="dashboard-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="logo">M</div>
+      <h2>MyFinBank</h2>
+    </div>
+
+    <a routerLink="/officer" class="active">
+      <span class="material-symbols-outlined">home</span>
+      Dashboard
+    </a>
+
+    <a (click)="scrollToDocs()">
+      <span class="material-symbols-outlined">description</span>
+      Documents
+    </a>
+
+    <button (click)="logout()" class="logout-btn">
+  Logout
+</button>
+
+  </aside>
+
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div>
+        <h1>Officer Dashboard</h1>
+        <p>Welcome back, Officer 👋</p>
+      </div>
+
+      <input
+        [(ngModel)]="searchText"
+        (input)="filterLoans()"
+        placeholder="Search email / type..."
+        class="search"
+      />
+    </div>
+
+    <!-- KPI -->
+    <div class="cards">
+
+      <div class="card blue">
+        <span class="material-symbols-outlined icon">description</span>
+        <div>
+          <h4>Total Loans</h4>
+          <h2>{{ loans.length }}</h2>
+        </div>
+      </div>
+
+      <div class="card orange">
+        <span class="material-symbols-outlined icon">schedule</span>
+        <div>
+          <h4>Pending</h4>
+          <h2>{{ loans.filter(l => !l.verificationStatus).length }}</h2>
+        </div>
+      </div>
+
+      <div class="card green">
+        <span class="material-symbols-outlined icon">verified</span>
+        <div>
+          <h4>Verified</h4>
+          <h2>{{ loans.filter(l => l.verificationStatus === 'VERIFIED').length }}</h2>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-box">
+      <h3>Loan Applications</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Email</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Verify</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let loan of loans">
+
+            <td>{{loan.id}}</td>
+            <td>{{loan.userEmail}}</td>
+
+            <td>
+              <span class="type">{{loan.loanType}}</span>
+            </td>
+
+            <td class="amount">₹{{loan.amount}}</td>
+
+            <!-- ✅ STATUS -->
+            <td>
+              <span *ngIf="loan.verificationStatus === 'VERIFIED'"
+                    class="badge verified">
+                VERIFIED
+              </span>
+
+              <span *ngIf="!loan.verificationStatus"
+                    class="badge pending">
+                PENDING
+              </span>
+            </td>
+
+            <!-- ✅ VERIFY WORKING -->
+            <td>
+              <button
+                *ngIf="!loan.verificationStatus"
+                (click)="verify(loan.id)"
+                class="verify-btn">
+                Verify
+              </button>
+
+              <span *ngIf="loan.verificationStatus === 'VERIFIED'"
+                    class="done">
+                ✔ Done
+              </span>
+            </td>
+
+          </tr>
+
+        </tbody>
+      </table>
+
+    </div>
+
+    <!-- DOCUMENT -->
+    <div id="doc-section" class="doc-section">
+
+      <h3>Document Verification</h3>
+
+      <div class="doc-search">
+        <input [(ngModel)]="loanId" placeholder="Enter Loan ID" />
+        <button (click)="search()">Search</button>
+      </div>
+
+      <div class="docs">
+
+        <div class="doc-box">
+          <span class="material-symbols-outlined doc-icon">folder</span>
+
+          <p *ngIf="required.length === 0">No loan selected</p>
+
+          <div *ngFor="let doc of required">
+            {{ isSubmitted(doc) ? '✅' : '❌' }} {{doc}}
+          </div>
+        </div>
+
+        <div class="doc-box">
+          <span class="material-symbols-outlined doc-icon">folder</span>
+
+          <p *ngIf="submitted.length === 0">No loan selected</p>
+
+          <div *ngFor="let doc of submitted">
+            ✅ {{doc}}
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

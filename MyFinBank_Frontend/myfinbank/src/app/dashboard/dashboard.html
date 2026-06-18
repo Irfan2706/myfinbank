@@ -1,0 +1,143 @@
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="logo-box">
+      <div class="logo-icon">M</div>
+      <h1>MyFinBank</h1>
+    </div>
+
+    <div class="menu active" (click)="goDashboard()">
+      <span class="material-symbols-outlined">dashboard</span>
+      <p>Overview</p>
+    </div>
+
+    <div class="menu" (click)="goApplyLoan()">
+      <span class="material-symbols-outlined">payments</span>
+      <p>Apply Loan</p>
+    </div>
+
+    <div class="menu" (click)="goMyLoans()">
+      <span class="material-symbols-outlined">description</span>
+      <p>My Loans</p>
+    </div>
+
+    <div class="menu" (click)="goEmiCalculator()">
+      <span class="material-symbols-outlined">calculate</span>
+      <p>EMI Tool</p>
+    </div>
+
+    <div class="menu" (click)="goTracking()">
+      <span class="material-symbols-outlined">track_changes</span>
+      <p>Tracking</p>
+    </div>
+
+    <div class="menu" (click)="goProfile()">
+      <span class="material-symbols-outlined">account_circle</span>
+      <p>Profile</p>
+    </div>
+
+    <button class="logout" (click)="logout()">
+  <span class="material-symbols-outlined">logout</span>
+  Logout
+</button>
+
+
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div>
+        <h2>Overview</h2>
+        <p class="subtitle">Good evening, User 👋</p>
+      </div>
+
+      <div class="top-icons">
+        <span class="material-symbols-outlined">search</span>
+        <span class="material-symbols-outlined">notifications</span>
+        <div class="profile">U</div>
+      </div>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-cards">
+
+      <div class="kpi">
+        <span class="material-symbols-outlined icon">account_balance_wallet</span>
+        <p>Total Loans</p>
+        <h2>₹ {{ totalAmount }}</h2>
+      </div>
+
+      <div class="kpi">
+        <span class="material-symbols-outlined icon">payments</span>
+        <p>Total EMI</p>
+        <h2>₹ {{ totalEmi }}</h2>
+      </div>
+
+      <div class="kpi">
+        <span class="material-symbols-outlined icon">analytics</span>
+        <p>Active Loans</p>
+        <h2>{{ activeLoans }}</h2>
+      </div>
+
+      <div class="kpi">
+        <span class="material-symbols-outlined icon">insights</span>
+        <p>Credit Score</p>
+        <h2>750</h2>
+        <small class="good">Good</small>
+      </div>
+
+    </div>
+
+    <!-- ALERT -->
+    <div class="alert-box">
+      ℹ️ You have <b>{{ activeLoans }}</b> active loans.
+    </div>
+
+    <!-- CHARTS -->
+    <div class="charts">
+
+      <div class="chart-card">
+        <h3>Monthly Loans</h3>
+        <canvas id="barChart"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h3>Repayments</h3>
+        <canvas id="lineChart"></canvas>
+      </div>
+
+    </div>
+
+    <!-- ANALYTICS -->
+    <div class="analytics">
+
+      <div class="box">
+        <h4>Total Paid</h4>
+        <h3>₹30,000</h3>
+      </div>
+
+      <div class="box">
+        <h4>Next EMI</h4>
+        <h3>₹10,000</h3>
+      </div>
+
+      <div class="box">
+        <h4>Loan Tenure</h4>
+        <h3>10 Months</h3>
+      </div>
+
+      <div class="box">
+        <h4>Loan Health</h4>
+        <h3>Good ✅</h3>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,91 @@
+<div class="login-wrapper">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <div class="overlay">
+
+      <div class="brand">
+        <h1>MyFinBank</h1>
+        <p>Banking for a better tomorrow</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+
+    <div class="register-card">
+
+      <h2>Create Account</h2>
+      <p class="subtitle">Sign up to continue</p>
+
+      <!-- ✅ FORM SAFE -->
+      <form (ngSubmit)="register()">
+
+        <!-- EMAIL -->
+        <div class="input-group">
+          <label>Email</label>
+          <input [(ngModel)]="email"
+                 name="email"
+                 type="email"
+                 required
+                 placeholder="Enter your email">
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="input-group password-box">
+          <label>Password</label>
+
+          <input [(ngModel)]="password"
+                 name="password"
+                 required
+                 [type]="showPassword ? 'text':'password'"
+                 placeholder="Enter password">
+
+          <span class="eye" (click)="togglePassword()">
+            {{ showPassword ? '🙈':'👁️' }}
+          </span>
+        </div>
+
+        <!-- CONFIRM -->
+        <div class="input-group">
+          <label>Confirm Password</label>
+          <input [(ngModel)]="confirmPassword"
+                 name="confirmPassword"
+                 required
+                 type="password"
+                 placeholder="Re-enter password">
+        </div>
+
+        <!-- ROLE -->
+        <div class="input-group">
+          <label>Role</label>
+          <select [(ngModel)]="role" name="role">
+            <option value="USER">USER</option>
+            <option value="ADMIN">ADMIN</option>
+            <option value="LOAN_OFFICER">LOAN OFFICER</option>
+          </select>
+        </div>
+
+        <!-- BUTTON -->
+        <button type="submit" class="register-btn">
+          Register
+        </button>
+
+      </form>
+
+      <!-- LOGIN -->
+      <p class="bottom-text">
+        Already have an account?
+        <span (click)="goLogin()">Sign In</span>
+      </p>
+
+      <!-- ERROR -->
+      <p class="error">{{ error }}</p>
+
+    </div>
+
+  </div>
+
+</div>

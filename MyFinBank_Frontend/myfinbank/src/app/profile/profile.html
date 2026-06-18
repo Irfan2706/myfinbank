@@ -1,0 +1,97 @@
+<div class="profile-container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h2>Profile</h2>
+    <p>Manage your account details and preferences</p>
+  </div>
+
+  <!-- PROFILE CARD -->
+  <div class="profile-card">
+
+    <!-- AVATAR -->
+    <div class="avatar">
+      <span class="material-symbols-outlined">
+        account_circle
+      </span>
+    </div>
+
+    <h3>User</h3>
+
+    <!-- VERIFIED BADGE -->
+    <span class="verified">✓ Verified Account</span>
+
+    <!-- DETAILS -->
+    <div class="profile-details">
+
+      <div class="row">
+        <span>Email</span>
+        <strong>{{ email }}</strong>
+      </div>
+
+      <div class="row">
+        <span>Role</span>
+        <strong>{{ role }}</strong>
+      </div>
+
+      <div class="row">
+        <span>Account No</span>
+        <strong>1234567890</strong>
+      </div>
+
+      <div class="row">
+        <span>Credit Score</span>
+        <strong class="good">750 • Good</strong>
+      </div>
+
+      <div class="row">
+        <span>Account Type</span>
+        <strong>Savings</strong>
+      </div>
+
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="btn-group">
+      <button class="primary-btn">Edit Profile</button>
+
+      <button class="secondary-btn" (click)="openModal()">
+        Change Password
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ✅ MODAL -->
+<div class="modal" *ngIf="showChangePassword">
+
+  <div class="modal-box">
+
+    <h3>Change Password</h3>
+
+    <input type="password" [(ngModel)]="currentPassword"
+           placeholder="Current Password">
+
+    <input type="password" [(ngModel)]="newPassword"
+           placeholder="New Password">
+
+    <input type="password" [(ngModel)]="confirmPassword"
+           placeholder="Confirm Password">
+
+    <div class="modal-actions">
+
+      <button (click)="updatePassword()" class="primary-btn">
+        Update
+      </button>
+
+      <button (click)="closeModal()" class="secondary-btn">
+        Cancel
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

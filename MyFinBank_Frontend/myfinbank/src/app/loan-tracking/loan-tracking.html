@@ -1,0 +1,73 @@
+<div class="tracking-container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h2>Loan Tracking</h2>
+    <p>Real-time updates on your loans and EMIs</p>
+  </div>
+
+  <!-- EMPTY STATE (NO LOANS) -->
+  <div *ngIf="!loan" class="empty-card">
+
+    https://cdn-icons-png.flaticon.com/512/3209/3209265.png
+
+    <h3>No loans to track yet!</h3>
+
+    <p>
+      Looks like you haven’t taken any loan with us.<br>
+      Apply for a loan and we will help you track it here.
+    </p>
+
+    <button routerLink="/apply-loan">
+      Apply for a Loan
+    </button>
+
+  </div>
+
+  <!-- LOAN DATA -->
+  <div *ngIf="loan" class="tracking-card">
+
+    <h3>Loan #{{ loan.id }}</h3>
+    <p class="type">{{ loan.loanType }}</p>
+
+    <!-- STATUS BADGE -->
+    <div class="status">
+      <span
+        [ngClass]="{
+          'pending': loan.status === 'PENDING',
+          'verified': loan.status === 'VERIFIED',
+          'approved': loan.status === 'APPROVED'
+        }">
+        {{ loan.status }}
+      </span>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-bar">
+      <div class="progress" [style.width.%]="progress"></div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline">
+
+      <div class="step done">
+        ✔ Loan Applied
+      </div>
+
+      <div class="step" [ngClass]="{ done: progress >= 40 }">
+        ⏳ Under Review
+      </div>
+
+      <div class="step" [ngClass]="{ done: progress >= 80 }">
+        ⏳ Verification
+      </div>
+
+      <div class="step" [ngClass]="{ done: progress === 100 }">
+        ● Approved / Rejected
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
